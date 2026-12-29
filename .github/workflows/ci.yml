@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET (8/9/10)
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: |
             8.0.x
@@ -81,7 +81,7 @@ jobs:
           --logger "trx;LogFilePrefix=test_results"
 
       - name: Generate Coverage Summary + HTML
-        uses: danielpalme/ReportGenerator-GitHub-Action@d3ebf1f760f7d8ab92cc44d9bcfee7ad73722a31 # v5.5.11
+        uses: danielpalme/ReportGenerator-GitHub-Action@9535cb1281eb2ecd399e00e357c7edeaab0403a7 # v5.6.4
         with:
           reports: 'SGuard.DataAnnotations.Tests/TestResults/*/coverage.cobertura.xml' # the In/ copy written for the TRX logger is the same data
           targetdir: 'coveragereport'
@@ -142,7 +142,7 @@ jobs:
           path: coveragereport
 
       - name: Publish Unit Test Results (TRX)
-        uses: EnricoMi/publish-unit-test-result-action@7622c5bf3d112a72ab4fa3951c2aa5723d8ab92d # v2.25.0
+        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
         with:
           files: 'raw/**/*.trx'
           check_name: 'Test Results'
@@ -150,7 +150,7 @@ jobs:
 
       - name: Post sticky PR comment (Coverage)
         if: github.event_name == 'pull_request' && hashFiles('coveragereport/Summary.md') != ''
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: sguard-dataannotations-coverage
           path: coveragereport/Summary.md
@@ -164,7 +164,7 @@ jobs:
       # Only for main, which the README badge shows. Pull requests from forks don't get the token.
       - name: Upload coverage to Codecov
         if: github.event_name == 'push' && steps.coverage.outputs.files != ''
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: ${{ steps.coverage.outputs.files }}
           disable_search: true
